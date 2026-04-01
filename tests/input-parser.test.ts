@@ -49,4 +49,31 @@ PKG1 5 5 OFR001`;
       'Invalid input: package count does not match number of package lines',
     );
   });
+
+  it('should parse problem two input correctly', () => {
+    const rawInput = `100 5
+PKG1 50 30 OFR001
+PKG2 75 125 OFR008
+PKG3 175 100 OFR003
+PKG4 110 60 OFR002
+PKG5 155 95 NA
+2 70 200`;
+
+    const result = inputParser.parseProblemTwoInput(rawInput);
+
+    expect(result).toEqual({
+      baseDeliveryCost: 100,
+      numberOfPackages: 5,
+      packages: [
+        { id: 'PKG1', weightInKg: 50, distanceInKm: 30, offerCode: 'OFR001' },
+        { id: 'PKG2', weightInKg: 75, distanceInKm: 125, offerCode: 'OFR008' },
+        { id: 'PKG3', weightInKg: 175, distanceInKm: 100, offerCode: 'OFR003' },
+        { id: 'PKG4', weightInKg: 110, distanceInKm: 60, offerCode: 'OFR002' },
+        { id: 'PKG5', weightInKg: 155, distanceInKm: 95, offerCode: 'NA' },
+      ],
+      numberOfVehicles: 2,
+      maxSpeedInKmPerHour: 70,
+      maxCarriableWeightInKg: 200,
+    });
+  });
 });
